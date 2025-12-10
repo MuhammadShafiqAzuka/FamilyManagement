@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "drivers": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin'",
+      "$driverId": {
+        ".write": "auth != null && auth.uid === $driverId",
+        "location": {
+          ".write": "auth != null && auth.uid === $driverId"
+        }
+      }
+    },
+    "settings": {
+    "trackingEnabled": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('drivers').child(auth.uid).val() == true"
+    	}
+    }
+  }
+}
